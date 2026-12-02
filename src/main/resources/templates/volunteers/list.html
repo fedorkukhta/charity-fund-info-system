@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Волонтёры · Благотворительный фонд</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navigation}"></div>
+<main class="container">
+    <div class="page-heading">
+        <div><h1>Волонтёры</h1><p>Список участников работы фонда</p></div>
+        <a class="button" th:if="${currentRole == 'ROLE_ADMIN' or currentRole == 'ROLE_STAFF'}"
+           th:href="@{/volunteers/new}">Добавить</a>
+    </div>
+    <form class="toolbar" method="get" th:action="@{/volunteers}">
+        <input name="q" th:value="${q}" placeholder="Поиск по ФИО или навыкам">
+        <label>Статус<input name="status" th:value="${status}" placeholder="Любой статус"></label>
+        <label>Сортировка
+            <select name="sort">
+                <option value="fullName" th:selected="${sort == 'fullName'}">ФИО</option>
+                <option value="joinedAt" th:selected="${sort == 'joinedAt'}">Дата вступления</option>
+                <option value="status" th:selected="${sort == 'status'}">Статус</option>
+            </select>
+        </label>
+        <select name="direction" aria-label="Направление сортировки">
+            <option value="asc" th:selected="${direction == 'asc'}">По возрастанию</option>
+            <option value="desc" th:selected="${direction == 'desc'}">По убыванию</option>
+        </select>
+        <button type="submit">Найти</button>
+    </form>
+    <div class="table-wrap"><table>
+        <thead><tr><th>ФИО</th><th>Телефон</th><th>Навыки</th><th>Дата вступления</th><th>Статус</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="item : ${volunteers}">
+            <td th:text="${item.fullName}"></td><td th:text="${item.phone}"></td><td th:text="${item.skills}"></td>
+            <td th:text="${item.joinedAt}"></td><td th:text="${item.status}"></td>
+            <td class="actions" th:if="${currentRole == 'ROLE_ADMIN' or currentRole == 'ROLE_STAFF'}">
+                <a th:href="@{/volunteers/{id}/edit(id=${item.id})}">Изменить</a>
+                <form th:action="@{/volunteers/{id}/delete(id=${item.id})}" method="post">
+                    <button class="link-button danger-text" type="submit">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(volunteers)}"><td colspan="6" class="empty">Записи не найдены.</td></tr>
+        </tbody>
+    </table></div>
+</main>
+</body>
+</html>

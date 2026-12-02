@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="navigation" class="site-header">
+    <a class="brand" th:href="@{/dashboard}">Фонд · информационная система</a>
+    <nav>
+        <a th:href="@{/dashboard}">Обзор</a>
+        <a th:href="@{/projects}">Проекты</a>
+        <a th:if="${currentRole != 'ROLE_DONOR'}" th:href="@{/beneficiaries}">Подопечные</a>
+        <a th:if="${currentRole == 'ROLE_ADMIN' or currentRole == 'ROLE_STAFF' or currentRole == 'ROLE_VOLUNTEER'}"
+           th:href="@{/volunteers}">Волонтёры</a>
+        <a th:if="${currentRole != 'ROLE_VOLUNTEER'}" th:href="@{/donations}">Пожертвования</a>
+        <a th:if="${currentRole == 'ROLE_ADMIN'}" th:href="@{/admin/users}">Пользователи</a>
+        <a th:href="@{/about}">Об авторе</a>
+    </nav>
+    <div class="account">
+        <span th:text="${currentEmail}"></span>
+        <form th:action="@{/logout}" method="post">
+            <button class="link-button" type="submit">Выйти</button>
+        </form>
+    </div>
+</header>
+</body>
+</html>

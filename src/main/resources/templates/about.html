@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Об авторе · Благотворительный фонд</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navigation}"></div>
+<main class="container narrow">
+    <h1>Об авторе</h1>
+    <dl class="details">
+        <dt>ФИО</dt><dd th:text="${authorName}"></dd>
+        <dt>Группа</dt><dd th:text="${group}"></dd>
+        <dt>Учебное заведение</dt><dd th:text="${institution}"></dd>
+        <dt>Контактные данные</dt><dd th:text="${contact}"></dd>
+        <dt>Опыт работы с технологиями проекта</dt><dd th:text="${experience}"></dd>
+        <dt>Начало работы над проектом</dt><dd th:text="${startedAt}"></dd>
+        <dt>Завершение работы над проектом</dt><dd th:text="${completedAt}"></dd>
+    </dl>
+</main>
+</body>
+</html>

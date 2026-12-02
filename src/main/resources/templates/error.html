@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ошибка · Благотворительный фонд</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navigation}"></div>
+<main class="container narrow">
+    <h1 th:text="${status != null ? 'Ошибка ' + status : 'Не удалось выполнить запрос'}"></h1>
+    <p th:text="${message != null ? message : 'Проверьте адрес и введённые данные, затем попробуйте ещё раз.'}"></p>
+    <a class="button" th:href="@{/dashboard}">Вернуться к обзору</a>
+</main>
+</body>
+</html>

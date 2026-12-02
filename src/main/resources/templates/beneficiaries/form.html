@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Карточка подопечного · Благотворительный фонд</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navigation}"></div>
+<main class="container narrow">
+    <h1 th:text="${beneficiary.id == null ? 'Новый подопечный' : 'Изменение данных'}"></h1>
+    <form th:action="@{/beneficiaries/save}" th:object="${beneficiary}" method="post" class="form-grid">
+        <input type="hidden" name="id" th:value="*{id}">
+        <label>ФИО<input th:field="*{fullName}" required><small th:errors="*{fullName}"></small></label>
+        <label>Категория помощи<input th:field="*{category}" required><small th:errors="*{category}"></small></label>
+        <label>Дата рождения<input type="date" th:field="*{birthDate}"></label>
+        <label>Статус<input th:field="*{status}" required><small th:errors="*{status}"></small></label>
+        <label>Описание ситуации<textarea th:field="*{description}" rows="4"></textarea><small th:errors="*{description}"></small></label>
+        <div class="form-actions"><button type="submit">Сохранить</button><a th:href="@{/beneficiaries}">Отмена</a></div>
+    </form>
+</main>
+</body>
+</html>

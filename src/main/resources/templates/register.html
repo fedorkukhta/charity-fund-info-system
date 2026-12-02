@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Регистрация · Благотворительный фонд</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page">
+<main class="auth-card">
+    <h1>Регистрация</h1>
+    <p>Новая учётная запись получает роль жертвователя.</p>
+    <form th:action="@{/register}" th:object="${registration}" method="post" class="form-grid">
+        <label>ФИО
+            <input th:field="*{fullName}" autocomplete="name" required>
+            <small th:errors="*{fullName}"></small>
+        </label>
+        <label>Электронная почта
+            <input type="email" th:field="*{email}" autocomplete="email" required>
+            <small th:errors="*{email}"></small>
+        </label>
+        <label>Пароль (не менее 8 символов)
+            <input type="password" th:field="*{password}" autocomplete="new-password" required>
+            <small th:errors="*{password}"></small>
+        </label>
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+    <p><a th:href="@{/login}">Вернуться ко входу</a></p>
+</main>
+</body>
+</html>

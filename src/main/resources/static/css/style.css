@@ -1,0 +1,98 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #172a32;
+    background: #f3f6f5;
+    font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+a { color: #176b5b; }
+button, .button {
+    border: 0;
+    border-radius: 6px;
+    background: #176b5b;
+    color: white;
+    cursor: pointer;
+    display: inline-block;
+    font: inherit;
+    padding: 0.65rem 1rem;
+    text-decoration: none;
+}
+button:hover, .button:hover { background: #105347; }
+input, select, textarea {
+    border: 1px solid #bdcbc7;
+    border-radius: 5px;
+    font: inherit;
+    padding: 0.55rem 0.65rem;
+    width: 100%;
+}
+label { display: grid; gap: 0.35rem; font-weight: 600; }
+small { color: #a22d2d; font-weight: 400; }
+.site-header {
+    align-items: center;
+    background: white;
+    border-bottom: 1px solid #dfe7e4;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    padding: 0.8rem max(1rem, calc((100% - 1180px) / 2));
+}
+.brand { color: #173c35; font-weight: 700; text-decoration: none; white-space: nowrap; }
+nav { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+nav a { text-decoration: none; }
+.account { align-items: center; display: flex; gap: 0.7rem; }
+.account span { color: #5b6b67; font-size: 0.9rem; }
+.account form, .actions form { margin: 0; }
+.link-button { background: transparent; color: #176b5b; padding: 0; text-decoration: underline; }
+.link-button:hover { background: transparent; color: #105347; }
+.danger-text { color: #a22d2d; }
+.container { margin: 2rem auto; max-width: 1180px; padding: 0 1rem; }
+.narrow { max-width: 720px; }
+h1 { color: #173c35; margin-bottom: 0.35rem; }
+h2 { color: #173c35; }
+.page-heading { align-items: center; display: flex; justify-content: space-between; margin-bottom: 1.25rem; }
+.page-heading p, .muted { color: #61716c; margin-top: 0.25rem; }
+.toolbar { align-items: end; background: white; border: 1px solid #dfe7e4; border-radius: 8px; display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0; padding: 1rem; }
+.toolbar input { flex: 1 1 240px; }
+.toolbar label { min-width: 180px; }
+.table-wrap { background: white; border: 1px solid #dfe7e4; border-radius: 8px; overflow-x: auto; }
+table { border-collapse: collapse; min-width: 700px; width: 100%; }
+th, td { border-bottom: 1px solid #e5ece9; padding: 0.75rem; text-align: left; vertical-align: top; }
+th { background: #edf4f1; color: #31534b; }
+tr:last-child td { border-bottom: 0; }
+.actions { white-space: nowrap; }
+.actions a, .actions form { margin-right: 0.5rem; }
+.empty { color: #61716c; text-align: center; }
+.stats { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 1.5rem 0; }
+.stat, .panel, .auth-card { background: white; border: 1px solid #dfe7e4; border-radius: 8px; padding: 1.25rem; }
+.stat { display: grid; gap: 0.5rem; }
+.stat span { color: #61716c; }
+.stat strong { color: #176b5b; font-size: 1.6rem; }
+.form-grid { display: grid; gap: 1rem; }
+.form-actions { align-items: center; display: flex; gap: 1rem; }
+.form-actions a { padding: 0.6rem 0; }
+.details { background: white; border: 1px solid #dfe7e4; border-radius: 8px; display: grid; gap: 0; grid-template-columns: minmax(180px, 1fr) 2fr; padding: 1rem; }
+.details dt, .details dd { border-bottom: 1px solid #e5ece9; margin: 0; padding: 0.7rem; }
+.details dt { color: #536660; font-weight: 600; }
+.details dd:last-child, .details dt:nth-last-of-type(1) { border-bottom: 0; }
+.notice { background: #edf4f1; border-radius: 5px; padding: 0.75rem; }
+.error { background: #fff0ef; color: #8d2929; }
+.auth-page { align-items: center; display: flex; justify-content: center; min-height: 100vh; padding: 1rem; }
+.auth-card { max-width: 440px; width: 100%; }
+.auth-card h1 { margin-top: 0; }
+.inline-form { align-items: center; display: flex; gap: 0.5rem; min-width: 250px; }
+.inline-form button { white-space: nowrap; }
+fieldset { border: 1px solid #bdcbc7; border-radius: 5px; display: grid; gap: 0.5rem; }
+.check-row { align-items: center; display: flex; font-weight: 400; }
+.check-row input { width: auto; }
+@media (max-width: 900px) {
+    .site-header { align-items: flex-start; flex-direction: column; padding: 0.8rem 1rem; }
+}
+@media (max-width: 560px) {
+    .page-heading { align-items: flex-start; flex-direction: column; gap: 0.75rem; }
+    .details { grid-template-columns: 1fr; }
+    .details dt { border-bottom: 0; padding-bottom: 0.2rem; }
+    .details dd { padding-top: 0.2rem; }
+}

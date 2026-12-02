@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Пожертвование · Благотворительный фонд</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navigation}"></div>
+<main class="container narrow">
+    <h1 th:text="${donation.id == null ? 'Новое пожертвование' : 'Изменение пожертвования'}"></h1>
+    <form th:action="@{/donations/save}" th:object="${donation}" method="post" class="form-grid">
+        <input type="hidden" name="id" th:value="*{id}">
+        <label>Жертвователь
+            <select th:field="*{donorId}" required>
+                <option value="">Выберите пользователя</option>
+                <option th:each="donor : ${donors}" th:value="${donor.id}" th:text="${donor.fullName + ' · ' + donor.email}"></option>
+            </select><small th:errors="*{donorId}"></small>
+        </label>
+        <label>Сумма, ₽<input type="number" step="0.01" min="0.01" th:field="*{amount}" required><small th:errors="*{amount}"></small></label>
+        <label>Дата<input type="date" th:field="*{donatedAt}" required><small th:errors="*{donatedAt}"></small></label>
+        <label>Способ оплаты<input th:field="*{method}" required><small th:errors="*{method}"></small></label>
+        <label>Назначение
+            <select th:field="*{projectId}">
+                <option value="">В фонд в целом</option>
+                <option th:each="project : ${projects}" th:value="${project.id}" th:text="${project.name}"></option>
+            </select>
+        </label>
+        <div class="form-actions"><button type="submit">Сохранить</button><a th:href="@{/donations}">Отмена</a></div>
+    </form>
+</main>
+</body>
+</html>

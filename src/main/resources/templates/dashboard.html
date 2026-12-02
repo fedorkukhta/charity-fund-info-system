@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Обзор · Благотворительный фонд</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navigation}"></div>
+<main class="container">
+    <h1>Обзор фонда</h1>
+    <p>Основные показатели учёта.</p>
+    <section class="stats">
+        <article class="stat"><span>Пользователи</span><strong th:text="${accountCount}"></strong></article>
+        <article class="stat"><span>Подопечные</span><strong th:text="${beneficiaryCount}"></strong></article>
+        <article class="stat"><span>Активные проекты</span><strong th:text="${activeProjectCount}"></strong></article>
+        <article class="stat"><span>Учтено пожертвований</span><strong><span th:text="${donationTotal}"></span> ₽</strong></article>
+    </section>
+    <section class="panel">
+        <h2>Работа с данными</h2>
+        <p>Используйте меню для просмотра проектов, подопечных, волонтёров и пожертвований. Изменение записей доступно сотрудникам фонда и администраторам.</p>
+    </section>
+</main>
+</body>
+</html>
