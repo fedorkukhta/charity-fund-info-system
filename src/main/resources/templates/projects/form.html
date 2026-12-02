@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Проект · Благотворительный фонд</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navigation}"></div>
+<main class="container narrow">
+    <h1 th:text="${project.id == null ? 'Новый проект' : 'Изменение проекта'}"></h1>
+    <form th:action="@{/projects/save}" th:object="${project}" method="post" class="form-grid">
+        <input type="hidden" name="id" th:value="*{id}">
+        <label>Название<input th:field="*{name}" required><small th:errors="*{name}"></small></label>
+        <label>Описание<textarea th:field="*{description}" rows="3"></textarea><small th:errors="*{description}"></small></label>
+        <label>Целевая сумма, ₽<input type="number" step="0.01" min="0.01" th:field="*{targetAmount}" required><small th:errors="*{targetAmount}"></small></label>
+        <label>Подопечный
+            <select th:field="*{beneficiaryId}">
+                <option value="">Фонд в целом</option>
+                <option th:each="beneficiary : ${beneficiaries}" th:value="${beneficiary.id}" th:text="${beneficiary.fullName}"></option>
+            </select>
+        </label>
+        <label>Дата начала<input type="date" th:field="*{startDate}" required><small th:errors="*{startDate}"></small></label>
+        <label>Дата окончания<input type="date" th:field="*{endDate}"><small th:errors="*{endDate}"></small></label>
+        <label>Статус<input th:field="*{status}" required><small th:errors="*{status}"></small></label>
+        <fieldset>
+            <legend>Волонтёры проекта</legend>
+            <label class="check-row" th:each="volunteer : ${volunteers}">
+                <input type="checkbox" th:field="*{volunteerIds}" th:value="${volunteer.id}">
+                <span th:text="${volunteer.fullName}"></span>
+            </label>
+            <small th:errors="*{volunteerIds}"></small>
+        </fieldset>
+        <p class="muted" th:if="${project.id != null}">Собранная сумма рассчитывается по учтённым пожертвованиям.</p>
+        <div class="form-actions"><button type="submit">Сохранить</button><a th:href="@{/projects}">Отмена</a></div>
+    </form>
+</main>
+</body>
+</html>

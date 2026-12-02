@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Карточка волонтёра · Благотворительный фонд</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navigation}"></div>
+<main class="container narrow">
+    <h1 th:text="${volunteer.id == null ? 'Новый волонтёр' : 'Изменение данных'}"></h1>
+    <form th:action="@{/volunteers/save}" th:object="${volunteer}" method="post" class="form-grid">
+        <input type="hidden" name="id" th:value="*{id}">
+        <label>ФИО<input th:field="*{fullName}" required><small th:errors="*{fullName}"></small></label>
+        <label>Телефон<input th:field="*{phone}"><small th:errors="*{phone}"></small></label>
+        <label>Навыки<textarea th:field="*{skills}" rows="3"></textarea><small th:errors="*{skills}"></small></label>
+        <label>Дата вступления<input type="date" th:field="*{joinedAt}" required></label>
+        <label>Статус<input th:field="*{status}" required><small th:errors="*{status}"></small></label>
+        <div class="form-actions"><button type="submit">Сохранить</button><a th:href="@{/volunteers}">Отмена</a></div>
+    </form>
+</main>
+</body>
+</html>
